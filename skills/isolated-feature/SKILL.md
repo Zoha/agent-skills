@@ -1,13 +1,20 @@
 ---
 name: isolated-feature
-description: Use when starting any feature, fix, or refactor in a git repository — before the first edit — so the change happens in its own git worktree, is built through the superpowers skills (brainstorm, plan, TDD, verify), and is merged back and cleaned up once the session has nothing left for it. Triggers on "build X", "add X", "fix X", opening a branch, a shared checkout that is already dirty, or a finished branch still sitting in a worktree.
+description: Load only when the user explicitly asks for this skill — by name ("use isolated-feature", "@isolated-feature") or by asking for worktree-isolated work. Never auto-invoke it. Once loaded, it runs one feature, fix, or refactor through its own git worktree: isolated branch, superpowers workflow, then merge back and worktree cleanup when the session has nothing left.
 license: MIT
+disable-model-invocation: true
 metadata:
   author: Zoha
   version: "1.0.0"
+  opencode/autoinvoke: false
 ---
 
 # Isolated Feature
+
+> **Loaded on request only.** This skill sets `disable-model-invocation: true` and
+> `opencode/autoinvoke: false`, so it is not advertised for automatic use. Load it when the user
+> asks for it — for example "use isolated-feature" or `@isolated-feature` — then follow it for that
+> session.
 
 ## Overview
 
@@ -23,7 +30,10 @@ Three rules, in order, for every change that touches a repository:
 The value is not the directory. It is that a reviewer, the next session, and the base branch can all
 tell what is in flight, what is finished, and what has actually been proven.
 
-## When to Use
+## When to Apply
+
+This skill is manual-only: the user loads it, and it then applies to that session's work. Once
+loaded, apply it to:
 
 - Starting any feature, fix, refactor, or docs change in a git repository.
 - The shared checkout is dirty, or another task is already using it.
