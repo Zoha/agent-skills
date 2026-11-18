@@ -1,0 +1,14 @@
+{
+  "title": "Isolated Feature",
+  "version": "1.0.0",
+  "organization": "Isolated Feature",
+  "author": "Zoha",
+  "license": "MIT",
+  "date": "November 2026",
+  "abstract": "Workflow guide for shipping one feature without disturbing the shared checkout. Every feature gets its own git worktree and branch, is shaped and built through the superpowers process skills (brainstorming, planning, TDD, systematic debugging, verification-before-completion), and is merged back into the base branch and cleaned up once the session genuinely has nothing left to do there. Covers creating the worktree before the first edit, keeping the shared checkout untouched, one feature per tree, choosing the workflow skills by moment, proving the work before merging, the merge itself, removing the worktree and branch afterwards, and the case where work remains and the tree must stay.",
+  "references": [
+    "https://git-scm.com/docs/git-worktree",
+    "https://git-scm.com/docs/git-merge",
+    "https://github.com/obra/superpowers"
+  ]
+}

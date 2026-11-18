@@ -11,8 +11,9 @@ A structured repository of agent skills (rule-based coding guidelines) with a bu
 | `nestjs-elasticsearch` | Elasticsearch-backed search: index ownership, sync and reindex, ID-only queries with MongoDB hydration, cursor pagination, the optional-backend seam. |
 | `nestjs-graphql-swr-caching` | Stale-while-revalidate caching of GraphQL reads: module wiring, the five knobs, leak safety, tag invalidation, observability, driver reality. |
 | `nestjs-graphql-rate-limiting` | Layered GraphQL demand control: per-operation and cost-based limits, depth/complexity ceilings, per-field budgets, decorators, real client IP behind Cloudflare and other proxies, edge/Workers enforcement, GraphQL error/header contract, and deterministic testing. |
+| `isolated-feature` | Workflow, not framework: create a git worktree per feature, run it through the superpowers skills, then merge back and remove the worktree when the session has nothing left. |
 
-Every skill except `nestjs-best-practices` cross-references it for behavioural depth; the GraphQL skills cross-reference each other for structure, caching and demand control.
+The `nestjs-*` skills are framework guidance: every one except `nestjs-best-practices` cross-references it for behavioural depth, and the GraphQL skills cross-reference each other for structure, caching and demand control. `isolated-feature` is process guidance and applies to any repository.
 
 ## Structure
 
