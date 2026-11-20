@@ -1,6 +1,6 @@
 ---
 name: isolated-feature
-description: Load only when the user explicitly asks for this skill — by name ("use isolated-feature", "@isolated-feature") or by asking for worktree-isolated work. Never auto-invoke it. Once loaded, it runs one feature, fix, or refactor through its own git worktree: isolated branch, superpowers workflow, then merge back and worktree cleanup when the session has nothing left.
+description: Load only when the user explicitly asks for this skill — by name ("use isolated-feature", "@isolated-feature") or by asking for worktree-isolated work. Never auto-invoke it. Once loaded, it runs one feature, fix, or refactor through its own git worktree — isolated branch, superpowers workflow, then merge back and worktree cleanup when the session has nothing left.
 license: MIT
 disable-model-invocation: true
 metadata:
