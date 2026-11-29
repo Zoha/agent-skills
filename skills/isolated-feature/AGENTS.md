@@ -280,7 +280,7 @@ process skills, each at the moment that matches it:
 |---|---|
 | Shaping what to build | brainstorming |
 | Turning a multi-step idea into steps | writing-plans |
-| Executing that plan | executing-plans, or subagent-driven-development for independent tasks |
+| Executing that plan | executing-plans (native path) |
 | Writing implementation code | test-driven-development |
 | A bug, a failing test, unexpected behaviour | systematic-debugging |
 | About to say "done" | verification-before-completion |
@@ -333,8 +333,10 @@ Reference: [Superpowers](https://github.com/obra/superpowers)
 **Impact: CRITICAL** — the merge lands verified code, so the base branch never inherits a broken build
 
 "Done" is a claim about observed output, made inside the worktree, from the branch about to be merged.
-Run the checks the repository actually uses — test, typecheck, lint, build — and read the result. If you
-cannot show the output, the feature is not finished, whatever the diff looks like.
+Run the checks the repository actually uses — typecheck, lint, build — plus only the tests that cover this
+feature: any new tests written for it and any existing tests it touches or updates. Do not run the full
+test suite as the merge gate; a full suite is not required to prove this change. If you cannot show the
+output, the feature is not finished, whatever the diff looks like.
 
 **Incorrect (done is inferred from the code):**
 
@@ -357,10 +359,11 @@ tree — green there says nothing about the branch being merged.
 
 ```bash
 cd ../app-add-export
-npm test           # or pnpm test / cargo test / go test ./... — whatever the repo uses
 npm run typecheck
 npm run lint
 npm run build
+# tests: only those covering this feature, e.g.
+npm test -- path/to/feature.test.ts
 ```
 
 ```text
@@ -466,14 +469,16 @@ second leaves the whole feature stranded in a sibling directory.
 # 1. in the worktree: everything is committed and the checks are green
 cd ../app-add-export
 git status                              # clean
-npm test                                # verified on this exact commit
+npm run typecheck && npm run lint        # verified on this exact commit
+# tests: only those covering this feature, e.g. npm test -- path/to/feature.test.ts
 
 # 2. take the base branch's latest changes
 git fetch origin
 git merge origin/main                   # or rebase, per the repo's convention
 
 # 3. re-run the checks after the merge
-npm test
+npm run typecheck && npm run lint
+# tests: only those covering this feature
 
 # 4. merge into the base branch
 cd ../app

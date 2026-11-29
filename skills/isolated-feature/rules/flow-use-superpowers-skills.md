@@ -16,7 +16,7 @@ process skills, each at the moment that matches it:
 |---|---|
 | Shaping what to build | brainstorming |
 | Turning a multi-step idea into steps | writing-plans |
-| Executing that plan | executing-plans, or subagent-driven-development for independent tasks |
+| Executing that plan | executing-plans (native path) |
 | Writing implementation code | test-driven-development |
 | A bug, a failing test, unexpected behaviour | systematic-debugging |
 | About to say "done" | verification-before-completion |

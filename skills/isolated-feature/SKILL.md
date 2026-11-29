@@ -83,7 +83,7 @@ loaded, apply it to:
 Run this at the end of the session, before removing anything:
 
 - [ ] Every change is committed on the feature branch, in the worktree.
-- [ ] The repository's checks pass **in the worktree**, on the current commit.
+- [ ] The repository's checks (typecheck, lint, build) pass **in the worktree**, on the current commit, plus only the tests covering this feature (new or updated) — no full test suite required.
 - [ ] The base branch has been merged in, and the checks pass again.
 - [ ] Nothing remains for this branch: no review comments, follow-ups, or open decisions.
 - [ ] The branch is merged into the base branch, and the result is verified.

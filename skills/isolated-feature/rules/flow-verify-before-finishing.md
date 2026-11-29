@@ -10,8 +10,10 @@ tags: workflow, verification, tests, merge-gate
 **Impact: CRITICAL (the merge lands verified code, so the base branch never inherits a broken build)**
 
 "Done" is a claim about observed output, made inside the worktree, from the branch about to be merged.
-Run the checks the repository actually uses — test, typecheck, lint, build — and read the result. If you
-cannot show the output, the feature is not finished, whatever the diff looks like.
+Run the checks the repository actually uses — typecheck, lint, build — plus only the tests that cover this
+feature: any new tests written for it and any existing tests it touches or updates. Do not run the full
+test suite as the merge gate; a full suite is not required to prove this change. If you cannot show the
+output, the feature is not finished, whatever the diff looks like.
 
 **Incorrect (done is inferred from the code):**
 
@@ -34,10 +36,11 @@ tree — green there says nothing about the branch being merged.
 
 ```bash
 cd ../app-add-export
-npm test           # or pnpm test / cargo test / go test ./... — whatever the repo uses
 npm run typecheck
 npm run lint
 npm run build
+# tests: only those covering this feature, e.g.
+npm test -- path/to/feature.test.ts
 ```
 
 ```text

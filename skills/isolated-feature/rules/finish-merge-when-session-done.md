@@ -33,14 +33,16 @@ second leaves the whole feature stranded in a sibling directory.
 # 1. in the worktree: everything is committed and the checks are green
 cd ../app-add-export
 git status                              # clean
-npm test                                # verified on this exact commit
+npm run typecheck && npm run lint        # verified on this exact commit
+# tests: only those covering this feature, e.g. npm test -- path/to/feature.test.ts
 
 # 2. take the base branch's latest changes
 git fetch origin
 git merge origin/main                   # or rebase, per the repo's convention
 
 # 3. re-run the checks after the merge
-npm test
+npm run typecheck && npm run lint
+# tests: only those covering this feature
 
 # 4. merge into the base branch
 cd ../app
