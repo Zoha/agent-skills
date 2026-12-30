@@ -1,0 +1,13 @@
+{
+  "title": "Plain Logic Explanations",
+  "version": "1.0.0",
+  "organization": "Plain Logic Explanations",
+  "author": "Zoha",
+  "license": "MIT",
+  "date": "December 2026",
+  "abstract": "How to explain a technical plan, code change, bug, or proposal in plain language: lead with what the system does today and what it does instead, describe behavior rather than implementation, keep the reader oriented with the problem and the user-visible outcome, tabulate branching old-vs-new behavior, flag dropped ideas and risks in one line each, and hold back file names, symbols, and code unless the reader asks for them. Covers before/after framing for every change item, translating jargon into what things do, the shape of a good explanation, and the common mistakes that make an explanation feel technical even when it is short.",
+  "references": [
+    "https://diataxis.fr/explanation/",
+    "https://www.plainlanguage.gov/guidelines/"
+  ]
+}

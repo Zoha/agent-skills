@@ -12,8 +12,9 @@ A structured repository of agent skills (rule-based coding guidelines) with a bu
 | `nestjs-graphql-swr-caching` | Stale-while-revalidate caching of GraphQL reads: module wiring, the five knobs, leak safety, tag invalidation, observability, driver reality. |
 | `nestjs-graphql-rate-limiting` | Layered GraphQL demand control: per-operation and cost-based limits, depth/complexity ceilings, per-field budgets, decorators, real client IP behind Cloudflare and other proxies, edge/Workers enforcement, GraphQL error/header contract, and deterministic testing. |
 | `isolated-feature` | Workflow, not framework: create a git worktree per feature, run it through the superpowers skills, then merge back and remove the worktree when the session has nothing left. Loaded on request only — it is not advertised for automatic use. |
+| `plain-logic-explanations` | Communication, not framework: explain a technical plan, code change, bug, or proposal in plain language — the current flow, what changes in behavior (now vs instead), old-vs-new tables for branching rules, dropped ideas, user-visible outcome, and keeping implementation details out unless asked. |
 
-The `nestjs-*` skills are framework guidance: every one except `nestjs-best-practices` cross-references it for behavioural depth, and the GraphQL skills cross-reference each other for structure, caching and demand control. `isolated-feature` is process guidance and applies to any repository.
+The `nestjs-*` skills are framework guidance: every one except `nestjs-best-practices` cross-references it for behavioural depth, and the GraphQL skills cross-reference each other for structure, caching and demand control. `isolated-feature` and `plain-logic-explanations` are process/communication guidance and apply to any repository.
 
 ## Structure
 
